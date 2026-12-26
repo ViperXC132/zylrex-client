@@ -4,6 +4,9 @@
   "package": "com.zylrex.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "InGameHudMixin",
+    "MinecraftClientMixin",
+    "TitleScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
