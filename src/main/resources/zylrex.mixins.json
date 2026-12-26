@@ -6,8 +6,7 @@
   "client": [
     "InGameHudMixin",
     "MinecraftClientMixin",
-    "TitleScreenMixin",
-    "GameMenuMixin"
+    "TitleScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
