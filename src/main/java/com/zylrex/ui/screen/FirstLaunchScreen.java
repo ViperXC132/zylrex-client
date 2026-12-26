@@ -17,7 +17,7 @@ public class FirstLaunchScreen extends ZylrexScreen {
     private static final String[] ACCENT_NAMES = {
             "Purple", "Cyan", "Pink", "Gold", "Blue", "Green"
     };
-    private int hudPreset = 0;
+    private int hudPreset = 1;
 
     public FirstLaunchScreen(Screen parent) {
         super(Text.literal("Welcome to Zylrex"), parent);
