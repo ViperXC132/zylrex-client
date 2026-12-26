@@ -79,9 +79,4 @@ public class ModsScreen extends ZylrexScreen {
         }
         return super.mouseClicked(click, doubled);
     }
-
-    private void clearAndInit() {
-        clearChildren();
-        init();
-    }
 }
