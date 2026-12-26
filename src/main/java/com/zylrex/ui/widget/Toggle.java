@@ -52,13 +52,12 @@ public class Toggle extends Widget {
         float knobSize = height - 4;
         float knobX = x + 2 + (width - knobSize - 4) * knobAnim;
         float knobY = y + 2;
-        int knobCol = enabled ? 0xFFFFFFFF : 0xFFAAAAAA;
-        Button.fillRound(ctx, knobX, knobY, knobSize, knobSize, knobSize / 2f, knobCol);
-
         if (enabled) {
             Button.fillRound(ctx, knobX + 0.5f, knobY + 1, knobSize, knobSize, knobSize / 2f,
-                    DesignSystem.withAlpha(ds.shadow, 0.3f));
+                    DesignSystem.withAlpha(ds.shadow, 0.22f));
         }
+        int knobCol = enabled ? 0xFFFFFFFF : 0xFFAAAAAA;
+        Button.fillRound(ctx, knobX, knobY, knobSize, knobSize, knobSize / 2f, knobCol);
     }
 
     @Override
