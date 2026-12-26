@@ -2,6 +2,7 @@ package com.zylrex.ui.screen;
 
 import com.zylrex.ZylrexClient;
 import com.zylrex.core.Module;
+import com.zylrex.ui.design.DesignSystem;
 import com.zylrex.ui.widget.Button;
 import com.zylrex.ui.widget.Toggle;
 import net.minecraft.client.gui.Click;
