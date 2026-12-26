@@ -2,50 +2,22 @@
 .gradle/
 build/
 out/
-bin/
-!gradle/wrapper/gradle-wrapper.jar
 
 # IDE
 .idea/
 *.iml
-*.ipr
-*.iws
 .vscode/
 *.swp
-*.swo
-.project
-.classpath
-.settings/
-.factorypath
 
-# Minecraft / Fabric run
+# Minecraft run
 run/
-runs/
-logs/
-crash-reports/
-.fabric/
+
+# Secrets / local
+accounts.json
+*.log
 
 # OS
 .DS_Store
 Thumbs.db
-desktop.ini
 
-# Secrets & local data – NEVER commit
-accounts.json
-**/accounts.json
-*.token
-*.secret
-.env
-.env.*
-local.properties
-
-# Build artifacts
-*.jar
-!gradle/wrapper/gradle-wrapper.jar
-*.class
-*.log
-
-# Temporary
-tmp/
-temp/
-*.tmp
+# Wrapper jar is committed; local caches are not
