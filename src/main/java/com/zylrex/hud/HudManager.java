@@ -57,6 +57,10 @@ public final class HudManager {
         register(ItemCountHud.obsidian());
         register(new MemoryHud());
         register(new WatermarkHud());
+
+        // Useful, non-intrusive defaults so the HUD is visible on first launch.
+        get("fps").ifPresent(element -> element.setEnabled(true));
+        get("coords").ifPresent(element -> element.setEnabled(true));
     }
 
     public void register(HudElement e) { elements.add(e); }
