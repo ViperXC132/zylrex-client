@@ -90,20 +90,36 @@ public class Button extends Widget {
     }
 
     public static void fillRound(DrawContext ctx, float x, float y, float w, float h, float r, int color) {
-        int ix = (int) x, iy = (int) y, iw = (int) w, ih = (int) h, ir = (int) Math.min(r, Math.min(w, h) / 2);
-        ctx.fill(ix + ir, iy, ix + iw - ir, iy + ih, color);
-        ctx.fill(ix, iy + ir, ix + iw, iy + ih - ir, color);
-        ctx.fill(ix, iy, ix + ir, iy + ir, color);
-        ctx.fill(ix + iw - ir, iy, ix + iw, iy + ir, color);
-        ctx.fill(ix, iy + ih - ir, ix + ir, iy + ih, color);
-        ctx.fill(ix + iw - ir, iy + ih - ir, ix + iw, iy + ih, color);
+        int ix = (int) x, iy = (int) y, iw = Math.max(0, (int) w), ih = Math.max(0, (int) h);
+        int radius = Math.max(0, Math.min((int) r, Math.min(iw, ih) / 2));
+        if (iw == 0 || ih == 0) return;
+        for (int row = 0; row < ih; row++) {
+            int fromEdge = Math.min(row, ih - 1 - row);
+            int inset = 0;
+            if (fromEdge < radius) {
+                double dy = radius - fromEdge - 0.5;
+                inset = Math.max(0, (int) Math.ceil(radius - Math.sqrt(Math.max(0, radius * radius - dy * dy))));
+            }
+            ctx.fill(ix + inset, iy + row, ix + iw - inset, iy + row + 1, color);
+        }
     }
 
     public static void drawRoundBorder(DrawContext ctx, float x, float y, float w, float h, float r, int color) {
-        int ix = (int) x, iy = (int) y, iw = (int) w, ih = (int) h;
-        ctx.fill(ix + 1, iy, ix + iw - 1, iy + 1, color);
-        ctx.fill(ix + 1, iy + ih - 1, ix + iw - 1, iy + ih, color);
-        ctx.fill(ix, iy + 1, ix + 1, iy + ih - 1, color);
-        ctx.fill(ix + iw - 1, iy + 1, ix + iw, iy + ih - 1, color);
+        int ix = (int) x, iy = (int) y, iw = Math.max(0, (int) w), ih = Math.max(0, (int) h);
+        int radius = Math.max(0, Math.min((int) r, Math.min(iw, ih) / 2));
+        if (iw < 2 || ih < 2) return;
+        for (int row = 0; row < ih; row++) {
+            int fromEdge = Math.min(row, ih - 1 - row);
+            int inset = 0;
+            if (fromEdge < radius) {
+                double dy = radius - fromEdge - 0.5;
+                inset = Math.max(0, (int) Math.ceil(radius - Math.sqrt(Math.max(0, radius * radius - dy * dy))));
+            }
+            ctx.fill(ix + inset, iy + row, ix + inset + 1, iy + row + 1, color);
+            ctx.fill(ix + iw - inset - 1, iy + row, ix + iw - inset, iy + row + 1, color);
+            if (row == 0 || row == ih - 1) {
+                ctx.fill(ix + inset + 1, iy + row, ix + iw - inset - 1, iy + row + 1, color);
+            }
+        }
     }
 }
