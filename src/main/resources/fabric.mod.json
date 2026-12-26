@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "zylrex",
+  "version": "1.0.0",
+  "name": "Zylrex Client",
+  "description": "Premium client-side Fabric mod with handcrafted UI, modules and HUDs. Original design.",
+  "authors": ["ViperXC132"],
+  "contact": {
+    "homepage": "https://github.com/ViperXC132/Zylrex-Client",
+    "sources": "https://github.com/ViperXC132/Zylrex-Client"
+  },
+  "license": "MIT",
+  "icon": "assets/zylrex/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.zylrex.ZylrexClient"
+    ]
+  },
+  "mixins": [
+    "zylrex.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
